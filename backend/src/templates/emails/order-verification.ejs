@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Order</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #161717;
+            color: #FFFFFF;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #1A1B1B;
+            border: 1px solid #2B2C2C;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #FAD85D;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #161717;
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.025em;
+        }
+
+        .content {
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .order-info {
+            background-color: #0D0E0E;
+            border: 1px solid #2B2C2C;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #FAD85D;
+            color: #161717;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            transition: transform 0.2s;
+        }
+
+        .footer {
+            padding: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #6B7280;
+            border-top: 1px solid #2B2C2C;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Autonomous Logistics Platform</h1>
+        </div>
+        <div class="content">
+            <h2>Order Action Required</h2>
+            <p>Hello <strong>
+                    <%= customerName %>
+                </strong>,</p>
+            <p>We've received your order <strong>#<%= orderNumber %></strong>. To proceed with real-time inventory
+                reservation and confirm your shipment, please verify your email address within the next 15 minutes.</p>
+
+            <div class="order-info">
+                <div style="font-size: 12px; color: #6B7280; text-transform: uppercase; font-weight: 700;">Order Summary
+                </div>
+                <div style="font-size: 18px; font-weight: 700; margin: 8px 0; color: #FAD85D;">Total: <%= totalAmount %>
+                </div>
+                <div style="font-size: 12px;">Items: <%= itemCount %>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="display: inline-block; background-color: #0D0E0E; border: 1px solid #FAD85D; padding: 24px 48px; border-radius: 12px;">
+                    <span style="font-family: 'Courier New', monospace; font-size: 42px; font-weight: 800; color: #FAD85D; letter-spacing: 12px;">
+                        <%= verificationCode %>
+                    </span>
+                </div>
+                <p style="font-size: 14px; color: #6B7280; margin-top: 16px;">Enter this signal code at the gateway to execute your launch.</p>
+            </div>
+
+            <p style="font-size: 12px; color: #EF4444; font-weight: 700; text-align: center;">
+                ⚡ This link expires in 15 minutes for your security.
+            </p>
+        </div>
+        <div class="footer">
+            &copy; <%= year %>
+                <%= appName %> | Secure Autonomous Intelligence
+        </div>
+    </div>
+</body>
+
+</html>

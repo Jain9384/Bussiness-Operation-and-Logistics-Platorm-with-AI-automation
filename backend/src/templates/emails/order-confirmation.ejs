@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4CAF50;
+        }
+        .header h1 {
+            color: #4CAF50;
+            margin: 0;
+            font-size: 28px;
+        }
+        .success-icon {
+            font-size: 48px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .order-details {
+            margin: 30px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .detail-value {
+            color: #333;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .items-table th {
+            background-color: #f8f8f8;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .total-row {
+            font-weight: 600;
+            font-size: 18px;
+            color: #4CAF50;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        .cta-button:hover {
+            background-color: #45a049;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+        .support-info {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">✓</div>
+            <h1>Order Confirmed!</h1>
+            <p style="color: #666; margin: 10px 0 0 0;">Thank you for your order</p>
+        </div>
+
+        <div class="order-details">
+            <h2 style="color: #333; margin-bottom: 20px;">Order Details</h2>
+            
+            <div class="detail-row">
+                <span class="detail-label">Order Number:</span>
+                <span class="detail-value"><strong>#<%= orderNumber %></strong></span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Order Date:</span>
+                <span class="detail-value"><%= orderDate %></span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Estimated Delivery:</span>
+                <span class="detail-value"><strong><%= estimatedDelivery %></strong></span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" style="color: #4CAF50;"><%= status %></span>
+            </div>
+        </div>
+
+        <h3 style="color: #333; margin-top: 30px;">Order Items</h3>
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% items.forEach(function(item) { %>
+                <tr>
+                    <td><%= item.name %></td>
+                    <td><%= item.quantity %></td>
+                    <td>$<%= item.price.toFixed(2) %></td>
+                    <td>$<%= (item.quantity * item.price).toFixed(2) %></td>
+                </tr>
+                <% }); %>
+                <tr class="total-row">
+                    <td colspan="3" style="text-align: right;">Total:</td>
+                    <td>$<%= totalAmount.toFixed(2) %></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <% if (trackingUrl) { %>
+        <div style="text-align: center;">
+            <a href="<%= trackingUrl %>" class="cta-button">Track Your Order</a>
+        </div>
+        <% } %>
+
+        <div class="support-info">
+            <h4 style="margin-top: 0; color: #333;">Need Help?</h4>
+            <p style="margin: 5px 0;">
+                📧 Email: support@logistics-platform.com<br>
+                📞 Phone: 1-800-LOGISTICS<br>
+                🕐 Hours: Mon-Fri 9AM-6PM EST
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>This is an automated email. Please do not reply to this message.</p>
+            <p>&copy; <%= new Date().getFullYear() %> Logistics Platform. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

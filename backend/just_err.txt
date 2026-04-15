@@ -1,0 +1,38 @@
+STDERR: 
+❌ Error: notNull Violation: Order.customer_id cannot be null,
+notNull Violation: Order.shipping_address cannot be null
+ValidationError [SequelizeValidationError]: notNull Violation: Order.customer_id cannot be null,
+notNull Violation: Order.shipping_address cannot be null
+    at InstanceValidator._validate (E:\logistics-platform\node_modules\sequelize\lib\instance-validator.js:50:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async InstanceValidator._validateAndRunHooks (E:\logistics-platform\node_modules\sequelize\lib\instance-validator.js:60:7)
+    at async InstanceValidator.validate (E:\logistics-platform\node_modules\sequelize\lib\instance-validator.js:54:12)
+    at async Order.save (E:\logistics-platform\node_modules\sequelize\lib\model.js:2426:7)
+    at async Order.create (E:\logistics-platform\node_modules\sequelize\lib\model.js:1362:12)
+    at async populateTestData (E:\logistics-platform\backend\scripts\populate_test_data.js:44:27) {
+  errors: [
+    ValidationErrorItem {
+      message: 'Order.customer_id cannot be null',
+      type: 'notNull Violation',
+      path: 'customer_id',
+      value: null,
+      origin: 'CORE',
+      instance: [Order],
+      validatorKey: 'is_null',
+      validatorName: null,
+      validatorArgs: []
+    },
+    ValidationErrorItem {
+      message: 'Order.shipping_address cannot be null',
+      type: 'notNull Violation',
+      path: 'shipping_address',
+      value: null,
+      origin: 'CORE',
+      instance: [Order],
+      validatorKey: 'is_null',
+      validatorName: null,
+      validatorArgs: []
+    }
+  ]
+}
+

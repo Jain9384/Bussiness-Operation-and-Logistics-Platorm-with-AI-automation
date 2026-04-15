@@ -1,0 +1,361 @@
+/* =====================================================
+   MATERIAL-AWARE HOVER EFFECTS
+   ===================================================== */
+
+/* Particle System Base */
+@keyframes float-particle {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) translateX(20px);
+        opacity: 0;
+    }
+}
+
+@keyframes shine-sweep {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes spark {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+/* Material-Specific Hover Effects */
+
+/* Cement & Concrete - Dust Particles */
+.material-cement {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-cement:hover {
+    box-shadow: 0 8px 30px rgba(139, 115, 85, 0.3);
+}
+
+.material-cement::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(139, 115, 85, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.material-cement:hover::before {
+    animation: float-particle 2s ease-in-out infinite;
+}
+
+.material-cement::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(139, 115, 85, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.material-cement:hover::after {
+    opacity: 1;
+}
+
+/* Steel & Metal - Metallic Shine */
+.material-steel {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-steel:hover {
+    box-shadow: 0 8px 30px rgba(192, 192, 192, 0.4);
+}
+
+.material-steel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            transparent 100%);
+    pointer-events: none;
+    transition: left 0.6s ease;
+}
+
+.material-steel:hover::before {
+    animation: shine-sweep 1.5s ease-in-out;
+}
+
+.material-steel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(192, 192, 192, 0.1) 0%,
+            rgba(255, 255, 255, 0.2) 50%,
+            rgba(192, 192, 192, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.material-steel:hover::after {
+    opacity: 1;
+}
+
+/* Bricks & Blocks - 3D Stack Effect */
+.material-brick {
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.material-brick:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+        0 4px 8px rgba(183, 65, 14, 0.2),
+        0 8px 16px rgba(183, 65, 14, 0.15),
+        0 16px 32px rgba(183, 65, 14, 0.1);
+}
+
+.material-brick::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(183, 65, 14, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.material-brick:hover::after {
+    opacity: 1;
+}
+
+/* Sand & Aggregates - Granular Texture */
+.material-sand {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-sand:hover {
+    box-shadow: 0 8px 30px rgba(210, 180, 140, 0.3);
+}
+
+.material-sand::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(210, 180, 140, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(210, 180, 140, 0.3) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(210, 180, 140, 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.material-sand:hover::before {
+    opacity: 1;
+}
+
+/* Tiles & Flooring - Glossy Reflection */
+.material-tile {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-tile:hover {
+    box-shadow: 0 8px 30px rgba(100, 149, 237, 0.3);
+}
+
+.material-tile::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.4) 50%,
+            transparent 70%);
+    transform: rotate(45deg);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.6s ease;
+}
+
+.material-tile:hover::before {
+    opacity: 1;
+    transform: rotate(45deg) translate(50%, 50%);
+}
+
+/* Paints & Coatings - Color Splash */
+.material-paint {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-paint:hover {
+    box-shadow: 0 8px 30px rgba(255, 107, 107, 0.3);
+}
+
+.material-paint::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    pointer-events: none;
+}
+
+.material-paint:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Plumbing - Water Ripple */
+.material-plumbing {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-plumbing:hover {
+    box-shadow: 0 8px 30px rgba(0, 206, 209, 0.3);
+}
+
+.material-plumbing::before,
+.material-plumbing::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(0, 206, 209, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.material-plumbing:hover::before {
+    animation: ripple 1.5s ease-out infinite;
+}
+
+.material-plumbing:hover::after {
+    animation: ripple 1.5s ease-out 0.5s infinite;
+}
+
+/* Electrical - Electric Sparks */
+.material-electrical {
+    position: relative;
+    overflow: hidden;
+}
+
+.material-electrical:hover {
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+}
+
+.material-electrical::before {
+    content: '⚡';
+    position: absolute;
+    top: 20%;
+    right: 20%;
+    font-size: 24px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.material-electrical:hover::before {
+    animation: spark 0.8s ease-in-out infinite;
+}
+
+.material-electrical::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.material-electrical:hover::after {
+    opacity: 1;
+}
+
+/* Enhanced Product Card Base */
+.product-card-enhanced {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+}
+
+.product-card-enhanced:hover {
+    transform: translateY(-8px);
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .material-cement::before,
+    .material-steel::before,
+    .material-plumbing::before,
+    .material-plumbing::after,
+    .material-electrical::before {
+        animation: none !important;
+    }
+
+    .material-brick:hover,
+    .product-card-enhanced:hover {
+        transform: none;
+    }
+}

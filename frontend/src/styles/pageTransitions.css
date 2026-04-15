@@ -1,0 +1,162 @@
+/* =====================================================
+   PAGE TRANSITION ANIMATIONS
+   Smooth route change transitions
+   ===================================================== */
+
+/* =====================================================
+   BASE TRANSITION STYLES
+   ===================================================== */
+
+.page-transition-wrapper {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* =====================================================
+   FADE TRANSITION
+   ===================================================== */
+
+.page-transition-fade {
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-transition-fade.page-exit {
+    opacity: 1;
+}
+
+.page-transition-fade.page-enter {
+    opacity: 0;
+}
+
+.page-transition-fade.page-enter-active {
+    opacity: 1;
+}
+
+/* =====================================================
+   SLIDE TRANSITION
+   ===================================================== */
+
+.page-transition-slide {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-transition-slide.page-exit {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.page-transition-slide.page-enter {
+    transform: translateX(20px);
+    opacity: 0;
+}
+
+.page-transition-slide.page-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* =====================================================
+   FADE + SLIDE TRANSITION (Default)
+   ===================================================== */
+
+.page-transition-fade-slide {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-transition-fade-slide.page-exit {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.page-transition-fade-slide.page-enter {
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.page-transition-fade-slide.page-enter-active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =====================================================
+   SCALE TRANSITION
+   ===================================================== */
+
+.page-transition-scale {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-transition-scale.page-exit {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.page-transition-scale.page-enter {
+    transform: scale(0.95);
+    opacity: 0;
+}
+
+.page-transition-scale.page-enter-active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* =====================================================
+   LOADING STATE
+   ===================================================== */
+
+.page-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3B82F6 0%, #C46A2B 100%);
+    transform-origin: left;
+    animation: loading-bar 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    z-index: 9999;
+}
+
+@keyframes loading-bar {
+    0% {
+        transform: scaleX(0);
+    }
+
+    50% {
+        transform: scaleX(0.5);
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY - REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-transition-fade,
+    .page-transition-slide,
+    .page-transition-fade-slide,
+    .page-transition-scale {
+        transition: none;
+    }
+
+    .page-transition-fade.page-enter,
+    .page-transition-slide.page-enter,
+    .page-transition-fade-slide.page-enter,
+    .page-transition-scale.page-enter {
+        transform: none;
+        opacity: 1;
+    }
+
+    .page-loading {
+        animation: none;
+    }
+}

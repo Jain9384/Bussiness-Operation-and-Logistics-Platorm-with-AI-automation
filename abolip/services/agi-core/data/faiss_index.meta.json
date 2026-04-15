@@ -1,0 +1,1 @@
+[{"description": "Assign driver and evaluate risk for new order.", "decision": {"id": "eb09b0f4-0c72-4f15-a4d7-19257ea24962", "business_objective": "Assign driver and evaluate risk for new order.", "selected_strategy": {"action": "monitor", "confidence": 0.5, "notify_customers": false}, "outcome_score": null, "trigger_event": "manual"}}]

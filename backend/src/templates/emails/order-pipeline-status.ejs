@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status Update</title>
+</head>
+
+<body style="margin:0;padding:0;background-color:#161717;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
+    <div
+        style="max-width:600px;margin:0 auto;background-color:#242424;border-radius:16px;overflow:hidden;margin-top:20px;margin-bottom:20px;">
+
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);padding:32px 24px;text-align:center;">
+            <h1 style="color:#FAD85D;margin:0;font-size:24px;font-weight:700;">🚚 Order Update</h1>
+            <p style="color:#ffffff;opacity:0.8;margin:8px 0 0;font-size:14px;">Order #<%= orderNumber %>
+            </p>
+        </div>
+
+        <!-- Customer Greeting -->
+        <div style="padding:24px;">
+            <p style="color:#ffffff;font-size:16px;margin:0 0 16px;">
+                Hello <strong>
+                    <%= customerName %>
+                </strong>,
+            </p>
+            <p style="color:#ffffff;opacity:0.85;font-size:14px;line-height:1.6;margin:0 0 24px;">
+                <%= statusMessage %>
+            </p>
+        </div>
+
+        <!-- Pipeline Progress Bar -->
+        <div style="padding:0 24px 24px;">
+            <div style="background-color:#2B2C2C;border-radius:12px;padding:20px;">
+                <p
+                    style="color:#ffffff;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:0 0 16px;opacity:0.7;">
+                    ORDER PIPELINE
+                </p>
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                        <% const stages=['Created', 'Confirmed' , 'Processing' , 'Shipped' , 'Delivered' ]; %>
+                            <% const currentIdx=stages.findIndex(s=> s.toLowerCase() === currentStatus.toLowerCase());
+                                %>
+                                <% stages.forEach((stage, i)=> { %>
+                                    <td style="text-align:center;width:20%;padding:4px;">
+                                        <div style="
+                                    width:28px;height:28px;border-radius:50%;margin:0 auto 6px;
+                                    line-height:28px;font-size:12px;font-weight:700;
+                                    background-color:<%= i <= currentIdx ? '#4ADE80' : '#2B2C2C' %>;
+                                    color:<%= i <= currentIdx ? '#161717' : '#ffffff' %>;
+                                    border:2px solid <%= i <= currentIdx ? '#4ADE80' : '#444' %>;
+                                ">
+                                            <%= i <=currentIdx ? '✓' : (i + 1) %>
+                                        </div>
+                                        <p
+                                            style="color:<%= i === currentIdx ? '#FAD85D' : (i < currentIdx ? '#4ADE80' : '#666') %>;font-size:10px;margin:0;font-weight:<%= i === currentIdx ? '700' : '400' %>;">
+                                            <%= stage %>
+                                        </p>
+                                    </td>
+                                    <% if (i < stages.length - 1) { %>
+                    </tr>
+                    <tr>
+                        <% } %>
+                            <% }); %>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Details -->
+        <div style="padding:0 24px 24px;">
+            <div style="background-color:#2B2C2C;border-radius:12px;padding:20px;">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="color:#ffffff;opacity:0.6;font-size:12px;padding:8px 0;">Status</td>
+                        <td
+                            style="color:#FAD85D;font-size:14px;font-weight:700;text-align:right;padding:8px 0;text-transform:uppercase;">
+                            <%= currentStatus %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="color:#ffffff;opacity:0.6;font-size:12px;padding:8px 0;border-top:1px solid #444;">
+                            Total Amount</td>
+                        <td
+                            style="color:#ffffff;font-size:14px;font-weight:600;text-align:right;padding:8px 0;border-top:1px solid #444;">
+                            ₹<%= totalAmount %>
+                        </td>
+                    </tr>
+                    <% if (deliveryAddress) { %>
+                        <tr>
+                            <td
+                                style="color:#ffffff;opacity:0.6;font-size:12px;padding:8px 0;border-top:1px solid #444;">
+                                Delivery To</td>
+                            <td
+                                style="color:#ffffff;font-size:12px;text-align:right;padding:8px 0;border-top:1px solid #444;max-width:200px;word-wrap:break-word;">
+                                <%= deliveryAddress %>
+                            </td>
+                        </tr>
+                        <% } %>
+                            <% if (driverName) { %>
+                                <tr>
+                                    <td
+                                        style="color:#ffffff;opacity:0.6;font-size:12px;padding:8px 0;border-top:1px solid #444;">
+                                        Assigned Driver</td>
+                                    <td
+                                        style="color:#4ADE80;font-size:14px;font-weight:600;text-align:right;padding:8px 0;border-top:1px solid #444;">
+                                        <%= driverName %>
+                                    </td>
+                                </tr>
+                                <% } %>
+                                    <% if (trackingNumber) { %>
+                                        <tr>
+                                            <td
+                                                style="color:#ffffff;opacity:0.6;font-size:12px;padding:8px 0;border-top:1px solid #444;">
+                                                Tracking #</td>
+                                            <td
+                                                style="color:#60A5FA;font-size:14px;font-weight:600;text-align:right;padding:8px 0;border-top:1px solid #444;">
+                                                <%= trackingNumber %>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                </table>
+            </div>
+        </div>
+
+        <!-- Items List -->
+        <% if (items && items.length> 0) { %>
+            <div style="padding:0 24px 24px;">
+                <div style="background-color:#2B2C2C;border-radius:12px;padding:20px;">
+                    <p
+                        style="color:#ffffff;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:0 0 12px;opacity:0.7;">
+                        ORDER ITEMS
+                    </p>
+                    <% items.forEach(item=> { %>
+                        <div
+                            style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #444;">
+                            <span style="color:#ffffff;font-size:13px;">
+                                <%= item.product_name %> × <%= item.quantity %>
+                            </span>
+                            <span style="color:#FAD85D;font-size:13px;font-weight:600;">₹<%= item.total_price ||
+                                    (item.unit_price * item.quantity) %></span>
+                        </div>
+                        <% }); %>
+                </div>
+            </div>
+            <% } %>
+
+                <!-- Footer -->
+                <div style="padding:24px;text-align:center;border-top:1px solid #2B2C2C;">
+                    <p style="color:#ffffff;opacity:0.5;font-size:11px;margin:0;">
+                        Thangam Agency Logistics Platform<br>
+                        This is an automated notification. Please do not reply to this email.
+                    </p>
+                </div>
+    </div>
+</body>
+
+</html>

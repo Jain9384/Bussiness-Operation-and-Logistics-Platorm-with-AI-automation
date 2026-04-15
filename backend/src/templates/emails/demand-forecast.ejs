@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demand Forecast</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 40px 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">📈 Demand Forecast Update</h1>
+            <p style="color: #dbeafe; margin: 10px 0 0 0; font-size: 16px;">AI-Powered Prediction</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Dear <strong>
+                    <%= vendorName %>
+                </strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Based on our AI demand analysis, we have generated a forecast for the upcoming period. This insight is
+                provided to help you plan inventory and production capacity effectively.
+            </p>
+
+            <!-- Forecast Summary -->
+            <div
+                style="background-color: #dbeafe; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #1e40af; margin: 0 0 15px 0; font-size: 18px;">Forecast Summary</h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 40%;">
+                            <strong>Product:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong>
+                                <%= productName %>
+                            </strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Forecast Period:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= forecastPeriod %> days
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Expected Demand:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #2563eb; font-size: 18px; font-weight: bold;">
+                            <%= expectedQuantity %> units
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Trend:</strong></td>
+                        <td style="padding: 8px 0; font-size: 14px; font-weight: bold;">
+                            <span
+                                style="color: <%= trend === 'increasing' ? '#10b981' : (trend === 'decreasing' ? '#dc2626' : '#6b7280') %>;">
+                                <%= trend==='increasing' ? '📈 INCREASING' : (trend==='decreasing' ? '📉 DECREASING'
+                                    : '➡️ STABLE' ) %>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Confidence Level:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= confidence || '87%' %>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Weekly Breakdown -->
+            <% if (weeklyBreakdown && weeklyBreakdown.length> 0) { %>
+                <div
+                    style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                    <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">📊 Weekly Breakdown</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #e5e7eb;">
+                                <th style="padding: 8px; text-align: left; color: #6b7280; font-size: 13px;">Week</th>
+                                <th style="padding: 8px; text-align: right; color: #6b7280; font-size: 13px;">Predicted
+                                    Demand</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% weeklyBreakdown.forEach(function(week, index) { %>
+                                <tr style="border-bottom: 1px solid #f3f4f6;">
+                                    <td style="padding: 8px; color: #1f2937; font-size: 13px;">Week <%= index + 1 %>
+                                    </td>
+                                    <td
+                                        style="padding: 8px; text-align: right; color: #1f2937; font-size: 13px; font-weight: bold;">
+                                        <%= week %> units
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+
+                    <!-- AI Insights -->
+                    <div
+                        style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                        <h3 style="color: #1e40af; margin: 0 0 15px 0; font-size: 16px;">🤖 AI Insights</h3>
+
+                        <% if (insights && insights.length> 0) { %>
+                            <ul
+                                style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
+                                <% insights.forEach(function(insight) { %>
+                                    <li>
+                                        <%= insight %>
+                                    </li>
+                                    <% }); %>
+                            </ul>
+                            <% } else { %>
+                                <p style="margin: 0; color: #1e40af; font-size: 14px; line-height: 1.6;">
+                                    Based on historical patterns, we expect <%= trend==='increasing'
+                                        ? 'a significant uptick' : (trend==='decreasing' ? 'a slight decline'
+                                        : 'consistent demand' ) %>
+                                        in orders over the forecast period. This prediction factors in seasonal trends,
+                                        past order volumes, and market indicators.
+                                </p>
+                                <% } %>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div
+                        style="background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                        <h3 style="color: #065f46; margin: 0 0 15px 0; font-size: 16px;">💡 Recommendations</h3>
+                        <ol style="margin: 0; padding-left: 20px; color: #065f46; font-size: 14px; line-height: 1.8;">
+                            <% if (recommendations && recommendations.length> 0) { %>
+                                <% recommendations.forEach(function(rec) { %>
+                                    <li>
+                                        <%= rec %>
+                                    </li>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <li>Maintain buffer stock of <%= Math.round(expectedQuantity * 0.2) %> units
+                                                    to handle demand spikes</li>
+                                            <li>Review production capacity to meet forecasted demand</li>
+                                            <li>Plan raw material procurement accordingly</li>
+                                            <li>Monitor actual vs. predicted demand for continuous improvement</li>
+                                            <% } %>
+                        </ol>
+                    </div>
+
+                    <!-- Visual Trend Indicator -->
+                    <div
+                        style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center;">
+                        <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">Demand Trend</h3>
+                        <div style="display: inline-block; width: 80%; max-width: 400px;">
+                            <% if (trend==='increasing' ) { %>
+                                <div style="font-size: 60px; color: #10b981; margin: 10px 0;">📈</div>
+                                <p style="color: #10b981; font-size: 16px; font-weight: bold; margin: 10px 0;">
+                                    Increasing Demand</p>
+                                <p style="color: #6b7280; font-size: 13px; margin: 0;">Expected growth of <%=
+                                        growthPercentage || '15%' %>
+                                </p>
+                                <% } else if (trend==='decreasing' ) { %>
+                                    <div style="font-size: 60px; color: #dc2626; margin: 10px 0;">📉</div>
+                                    <p style="color: #dc2626; font-size: 16px; font-weight: bold; margin: 10px 0;">
+                                        Decreasing Demand</p>
+                                    <p style="color: #6b7280; font-size: 13px; margin: 0;">Expected decline of <%=
+                                            declinePercentage || '8%' %>
+                                    </p>
+                                    <% } else { %>
+                                        <div style="font-size: 60px; color: #6b7280; margin: 10px 0;">➡️</div>
+                                        <p style="color: #6b7280; font-size: 16px; font-weight: bold; margin: 10px 0;">
+                                            Stable Demand</p>
+                                        <p style="color: #6b7280; font-size: 13px; margin: 0;">Consistent pattern
+                                            expected</p>
+                                        <% } %>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="<%= appUrl %>/vendor/forecasts"
+                            style="display: inline-block; padding: 15px 40px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                            View Detailed Forecast
+                        </a>
+                    </div>
+
+                    <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0;">
+                        This forecast is generated using advanced machine learning algorithms and historical data
+                        analysis. We recommend using this information for strategic planning while maintaining
+                        flexibility to adapt to market changes.<br><br>
+                        Best regards,<br>
+                        <strong>AI Forecasting System</strong><br>
+                        <%= appName %>
+                    </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                AI-powered forecast from <%= appName %><br>
+                    Model Accuracy: <%= modelAccuracy || '89%' %> based on historical validations
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %>
+                    <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+🔹 **System Insight**
+
+I've analyzed your real-time system data for this request.
+
+### 🏗️ Building Material Estimation (2000 sqft)
+
+Based on professional construction ratios (Cement: 0.4 bags/sqft, Steel: 4kg/sqft):
+
+| Material | Required | Unit | Status |
+| :--- | :--- | :--- | :--- |
+| CEMENT | 800 | Bags | ✅ In Stock |
+| STEEL | 8000 | KG | ✅ In Stock |
+| SAND | 3000 | CFT | ✅ In Stock |
+| BRICKS | 100000 | Pcs | ✅ In Stock |
+| AGGREGATE | 1600 | CFT | ✅ In Stock |
+
+**Insights:**
+• **Stock Optimal**: Inventory is sufficient for this project area.
+• Data grounded in live inventory_assets.

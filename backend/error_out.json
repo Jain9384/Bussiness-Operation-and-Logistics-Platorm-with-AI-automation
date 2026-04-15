@@ -1,0 +1,4 @@
+{
+  "success": false,
+  "error": "column assigned_employee.emergency_contact does not exist"
+}

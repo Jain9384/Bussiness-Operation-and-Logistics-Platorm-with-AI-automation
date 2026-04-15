@@ -1,0 +1,68 @@
+{
+  "success": {
+    "success": true,
+    "message": "Order created successfully",
+    "data": {
+      "order_id": "1c51107d-c82c-45b1-a1ba-6a1a0660befa",
+      "created_at": "2026-02-22T10:49:18.085Z",
+      "updated_at": "2026-02-22T10:49:18.086Z",
+      "order_number": "ORD-2026-0045",
+      "customer_name": "Test Setup User",
+      "customer_email": null,
+      "customer_phone": null,
+      "customer_address": null,
+      "items": [
+        {
+          "quantity": 1,
+          "product_id": 1,
+          "unit_price": 100,
+          "total_price": 100,
+          "product_name": "Test Product 1"
+        }
+      ],
+      "subtotal": "100.00",
+      "tax": "0.00",
+      "shipping_cost": "0.00",
+      "total_amount": "100.00",
+      "status": "created",
+      "is_bulk_order": false,
+      "bulk_order_threshold": "0.00",
+      "risk_score": "0.0",
+      "risk_factors": {
+        "bulk_items": [],
+        "bulk_order": false,
+        "low_stock_warnings": [
+          {
+            "min_stock": 550,
+            "product_id": 1,
+            "product_name": "Test Product 1",
+            "current_stock": 351
+          }
+        ]
+      },
+      "notes": null,
+      "created_by": 1,
+      "confirmed_at": null,
+      "packed_at": null,
+      "shipped_at": null,
+      "delivered_at": null,
+      "cancelled_at": null,
+      "tracking_number": null,
+      "carrier": null,
+      "estimated_delivery": null,
+      "updated_by": null,
+      "assigned_employee_id": null
+    },
+    "warnings": {
+      "bulk_order": null,
+      "low_stock": [
+        {
+          "product_id": 1,
+          "product_name": "Test Product 1",
+          "current_stock": 351,
+          "min_stock": 550
+        }
+      ]
+    }
+  }
+}

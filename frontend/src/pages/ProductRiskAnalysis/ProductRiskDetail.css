@@ -1,0 +1,239 @@
+.product-risk-detail {
+    padding: 2rem;
+    color: #e5e7eb;
+    background: #111827;
+    min-height: 100vh;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    background: transparent;
+    border: 1px solid #374151;
+    color: #9ca3af;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.header-info h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.sku-badge {
+    background: #374151;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #d1d5db;
+}
+
+.risk-badge {
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border-radius: 99px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.risk-badge.critical {
+    background: #ef4444;
+    color: white;
+}
+
+.risk-badge.high {
+    background: #3B82F6;
+    color: white;
+}
+
+.risk-badge.medium {
+    background: #3B82F6;
+    color: black;
+}
+
+.risk-badge.low {
+    background: #22c55e;
+    color: white;
+}
+
+.ai-insight-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.weather-alert {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+}
+
+.anomaly-alert {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    animation: flash 2s infinite;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.detail-column section {
+    background: rgba(31, 41, 55, 0.5);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #374151;
+}
+
+.progress-bar {
+    background: #374151;
+    height: 8px;
+    border-radius: 4px;
+    flex-grow: 1;
+    margin: 0 1rem;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #60a5fa;
+}
+
+.tag-cloud {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    background: #374151;
+}
+
+.tag.weather {
+    background: #1e40af;
+    color: #dbeafe;
+}
+
+.tag.market {
+    background: #065f46;
+    color: #d1fae5;
+}
+
+.feedback-section {
+    margin-top: 2rem;
+    border-top: 1px solid #374151;
+    padding-top: 1rem;
+}
+
+.feedback-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-feedback {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-feedback.positive {
+    background: #059669;
+    color: white;
+}
+
+.btn-feedback.negative {
+    background: #dc2626;
+    color: white;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.feedback-modal {
+    background: #1f2937;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 500px;
+    max-width: 90%;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #9ca3af;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #374151;
+    border: 1px solid #4b5563;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn-submit {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+}

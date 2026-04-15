@@ -1,0 +1,355 @@
+/* =====================================================
+   ENHANCED BUTTON STYLES - Enterprise Grade
+   ===================================================== */
+
+/* Primary Button - Royal Blue */
+.btn-primary-new {
+    background: var(--color-primary);
+    color: white;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base) var(--ease-smooth);
+    box-shadow: 0 4px 12px rgba(31, 79, 216, 0.2);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary-new::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary-new:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.btn-primary-new:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary-new:active {
+    transform: translateY(0);
+}
+
+/* CTA Button - Warm Orange */
+.btn-cta-new {
+    background: var(--gradient-cta);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 1.125rem;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base) var(--ease-smooth);
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-cta-new:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-glow-cta);
+}
+
+.btn-cta-new::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-cta-new:hover::after {
+    left: 100%;
+}
+
+/* Secondary Button - Outline */
+.btn-secondary-new {
+    background: transparent;
+    color: var(--text-heading);
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all var(--transition-base) var(--ease-smooth);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary-new:hover {
+    background: var(--glass-bg);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+/* Ghost Button */
+.btn-ghost-new {
+    background: transparent;
+    color: var(--text-body);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base) var(--ease-smooth);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-ghost-new:hover {
+    background: var(--glass-bg);
+    color: var(--text-heading);
+}
+
+/* Icon Button */
+.btn-icon-new {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-base) var(--ease-smooth);
+}
+
+.btn-icon-new:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-primary);
+}
+
+/* =====================================================
+   ENHANCED CARD STYLES
+   ===================================================== */
+
+.card-modern {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-slow) var(--ease-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-slow) var(--ease-smooth);
+}
+
+.card-modern:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+}
+
+.card-modern:hover::before {
+    transform: scaleX(1);
+}
+
+.card-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base) var(--ease-smooth);
+}
+
+.card-glass:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--color-accent);
+}
+
+/* =====================================================
+   SECTION BACKGROUNDS
+   ===================================================== */
+
+.section-dark {
+    background: var(--bg-main);
+    color: var(--text-body);
+}
+
+.section-charcoal {
+    background: var(--bg-section);
+    color: var(--text-body);
+}
+
+.section-light {
+    background: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.section-gradient {
+    background: var(--gradient-dark);
+    color: var(--text-body);
+}
+
+/* =====================================================
+   ANIMATED BACKGROUNDS
+   ===================================================== */
+
+.ambient-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+.ambient-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(31, 79, 216, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
+    animation: ambient-float 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ambient-float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(30px, -30px) rotate(120deg);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+    }
+}
+
+/* =====================================================
+   LOADING & SKELETON ANIMATIONS
+   ===================================================== */
+
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-section) 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            var(--bg-section) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--glass-bg);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   COUNT-UP ANIMATION
+   ===================================================== */
+
+.count-up {
+    font-variant-numeric: tabular-nums;
+    transition: all 0.3s ease;
+}
+
+/* =====================================================
+   PULSE GLOW ANIMATION (for offers/CTAs)
+   ===================================================== */
+
+.pulse-glow {
+    animation: pulse-glow-animation 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-animation {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(255, 140, 66, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 140, 66, 0.6);
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .ambient-bg::before {
+        animation: none;
+    }
+}

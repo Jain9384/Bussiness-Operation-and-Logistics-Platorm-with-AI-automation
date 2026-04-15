@@ -1,0 +1,12 @@
+stack: Error
+    at Query.run (E:\logistics-platform\node_modules\sequelize\lib\dialects\postgres\query.js:50:25)
+    at E:\logistics-platform\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async OrderStatusHistory.sync (E:\logistics-platform\node_modules\sequelize\lib\model.js:984:11)
+    at async Sequelize.sync (E:\logistics-platform\node_modules\sequelize\lib\sequelize.js:377:9)
+message: column "changed_by" cannot be cast automatically to type integer
+name: SequelizeDatabaseError
+parent: error: column "changed_by" cannot be cast automatically to type integer
+original: error: column "changed_by" cannot be cast automatically to type integer
+sql: ALTER TABLE "order_status_history" ALTER COLUMN "changed_by" DROP NOT NULL;ALTER TABLE "order_status_history" ALTER COLUMN "changed_by" DROP DEFAULT;ALTER TABLE "order_status_history" ALTER COLUMN "changed_by" TYPE INTEGER;
+parameters: [object Object]

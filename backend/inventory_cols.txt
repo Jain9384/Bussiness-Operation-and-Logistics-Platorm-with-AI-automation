@@ -1,0 +1,50 @@
+[
+  {
+    "column_name": "inventory_id",
+    "data_type": "integer"
+  },
+  {
+    "column_name": "product_name",
+    "data_type": "character varying"
+  },
+  {
+    "column_name": "sku",
+    "data_type": "character varying"
+  },
+  {
+    "column_name": "location",
+    "data_type": "character varying"
+  },
+  {
+    "column_name": "reorder_threshold",
+    "data_type": "integer"
+  },
+  {
+    "column_name": "current_stock",
+    "data_type": "integer"
+  },
+  {
+    "column_name": "status",
+    "data_type": "character varying"
+  },
+  {
+    "column_name": "category",
+    "data_type": "character varying"
+  },
+  {
+    "column_name": "price",
+    "data_type": "numeric"
+  },
+  {
+    "column_name": "cost",
+    "data_type": "numeric"
+  },
+  {
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone"
+  },
+  {
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone"
+  }
+]

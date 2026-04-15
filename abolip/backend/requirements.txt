@@ -1,0 +1,56 @@
+# ─── Web Framework ───────────────────────────────────────────
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+
+# ─── AGI / LLM / Agent Orchestration ─────────────────────────
+openai
+langchain
+langchain-openai
+langchain-community
+pyautogen
+
+# ─── Memory ───────────────────────────────────────────────────
+faiss-cpu
+sentence-transformers
+redis
+
+# ─── Database ─────────────────────────────────────────────────
+sqlalchemy
+asyncpg
+alembic
+psycopg2-binary
+
+# ─── ML / AI Models ───────────────────────────────────────────
+scikit-learn
+xgboost
+prophet
+tensorflow
+stable-baselines3
+gymnasium
+numpy
+pandas
+joblib
+
+# ─── Experiment Tracking ──────────────────────────────────────
+mlflow
+
+# ─── Scheduling ───────────────────────────────────────────────
+apscheduler
+
+# ─── HTTP / External APIs ─────────────────────────────────────
+httpx
+googlemaps
+twilio
+
+# ─── Monitoring ───────────────────────────────────────────────
+prometheus-fastapi-instrumentator
+structlog
+
+# ─── Utilities ────────────────────────────────────────────────
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+celery

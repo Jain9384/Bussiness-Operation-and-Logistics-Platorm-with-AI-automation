@@ -1,0 +1,9 @@
+﻿1. Sending verification code to test@example.com...
+Response Code Received: 588744
+
+2. Executing Order with Authorization Code...
+Create Order failed: {
+  success: false,
+  message: 'notNull Violation: Customer.customer_code cannot be null,\n' +
+    'notNull Violation: Customer.billing_address cannot be null'
+}

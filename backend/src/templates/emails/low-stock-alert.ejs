@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Stock Alert</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 40px 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">📦 Inventory Alert</h1>
+            <p style="color: #fef3c7; margin: 10px 0 0 0; font-size: 16px;">Low Stock Threshold Reached</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hello <strong>
+                    <%= managerName %>
+                </strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Inventory levels have reached a <strong style="color: #d97706;">critical threshold</strong> and require
+                immediate attention to prevent stock-outs.
+            </p>
+
+            <!-- Product Details -->
+            <div
+                style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #92400e; margin: 0 0 15px 0; font-size: 18px;">Product Information</h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 40%;"><strong>Product
+                                Name:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong>
+                                <%= productName %>
+                            </strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>SKU:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= sku || 'N/A' %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Current Stock:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #dc2626; font-size: 14px; font-weight: bold;">
+                            <%= currentQuantity %> units
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Reorder Level:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= reorderLevel %> units
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Location:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= warehouseLocation || 'Main Warehouse' %>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- AI Recommendation -->
+            <% if (aiReorderSuggestion) { %>
+                <div
+                    style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                    <h3 style="color: #1e40af; margin: 0 0 10px 0; font-size: 16px;">🤖 AI Recommendation</h3>
+                    <p style="color: #1e40af; margin: 0; font-size: 14px; line-height: 1.6;">
+                        <%= aiReorderSuggestion %>
+                    </p>
+
+                    <% if (suggestedQuantity) { %>
+                        <div style="margin-top: 15px; padding: 12px; background-color: #dbeafe; border-radius: 4px;">
+                            <p style="margin: 0; color: #1e40af; font-size: 13px;">
+                                <strong>Suggested Reorder Quantity:</strong>
+                                <%= suggestedQuantity %> units<br>
+                                    <strong>Estimated Lead Time:</strong>
+                                    <%= estimatedLeadTime || '5-7 days' %>
+                            </p>
+                        </div>
+                        <% } %>
+                </div>
+                <% } %>
+
+                    <!-- Stock Level Chart (Text-based) -->
+                    <div
+                        style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                        <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">Stock Level Status</h3>
+                        <div
+                            style="position: relative; height: 30px; background-color: #e5e7eb; border-radius: 15px; overflow: hidden;">
+                            <div
+                                style="position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, #dc2626, #f59e0b); width: <%= Math.max(5, (currentQuantity / reorderLevel) * 100) %>%; border-radius: 15px;">
+                            </div>
+                        </div>
+                        <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 12px; text-align: center;">
+                            <%= Math.round((currentQuantity / reorderLevel) * 100) %>% of reorder level
+                        </p>
+                    </div>
+
+                    <!-- Action Required -->
+                    <div
+                        style="background-color: #fee2e2; border-left: 4px solid #ef4444; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                        <p style="margin: 0; color: #991b1b; font-size: 14px; line-height: 1.6;">
+                            <strong>⚡ ACTION REQUIRED:</strong> Please review inventory levels and initiate reorder
+                            procedures to avoid fulfillment delays and ensure business continuity.
+                        </p>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="<%= appUrl %>/inventory/<%= productId %>"
+                            style="display: inline-block; padding: 15px 30px; background-color: #f59e0b; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 0 10px 10px 10px;">
+                            View Inventory
+                        </a>
+                        <a href="<%= appUrl %>/purchase-orders/create?product=<%= productId %>"
+                            style="display: inline-block; padding: 15px 30px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 0 10px 10px 10px;">
+                            Create Purchase Order
+                        </a>
+                    </div>
+
+                    <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 20px 0 0 0;">
+                        Best regards,<br>
+                        <strong>Inventory Management System</strong>
+                    </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                This is an automated alert from <%= appName %><br>
+                    To manage notification preferences, visit your dashboard settings
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %>
+                    <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

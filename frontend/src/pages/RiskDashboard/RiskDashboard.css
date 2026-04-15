@@ -1,0 +1,221 @@
+/* RiskDashboard.css - Dark Theme */
+.risk-dashboard {
+    padding: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    color: #FFFFFF;
+    background-color: #161717;
+    min-height: 100vh;
+}
+
+
+.hand-wave {
+    animation: wave 2.5s infinite;
+    transform-origin: 70% 70%;
+    display: inline-block;
+}
+
+@keyframes wave {
+    0% {
+        transform: rotate(0.0deg)
+    }
+
+    10% {
+        transform: rotate(14.0deg)
+    }
+
+    20% {
+        transform: rotate(-8.0deg)
+    }
+
+    30% {
+        transform: rotate(14.0deg)
+    }
+
+    40% {
+        transform: rotate(-4.0deg)
+    }
+
+    50% {
+        transform: rotate(10.0deg)
+    }
+
+    60% {
+        transform: rotate(0.0deg)
+    }
+
+    100% {
+        transform: rotate(0.0deg)
+    }
+}
+
+/* KPI Grid */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tab Navigation */
+.risk-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 8px;
+    background: #242424;
+    /* Raisin Black */
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    border: 1px solid #2B2C2C;
+    /* Charleston Green */
+}
+
+.risk-tab {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    /* White */
+    opacity: 0.6;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.risk-tab:hover {
+    background: #2B2C2C;
+    /* Charleston Green */
+    opacity: 1;
+}
+
+.risk-tab.active {
+    background: #3B82F6 !important;
+    /* Naples Yellow */
+    color: #161717 !important;
+    /* Chinese Black */
+    opacity: 1;
+    box-shadow: 0 4px 6px -1px rgba(250, 216, 93, 0.2);
+}
+
+@media (max-width: 768px) {
+    .risk-tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .risk-tab {
+        text-align: center;
+    }
+}
+
+/* Charts Layout */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    background: #242424 !important;
+    /* Raisin Black */
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #2B2C2C;
+    /* Charleston Green */
+}
+
+.chart-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.chart-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    /* White */
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+}
+
+.chart-subtitle {
+    font-size: 13px;
+    color: #FFFFFF !important;
+    opacity: 0.6;
+}
+
+.chart-content {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Text overrides within chart cards */
+.chart-content p {
+    color: #FFFFFF !important;
+    opacity: 0.8;
+}
+
+/* Loading & Error */
+.loading-state,
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    gap: 16px;
+    color: #FFFFFF;
+    opacity: 0.8;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #2B2C2C;
+    border-top-color: #3B82F6;
+    /* Naples Yellow */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

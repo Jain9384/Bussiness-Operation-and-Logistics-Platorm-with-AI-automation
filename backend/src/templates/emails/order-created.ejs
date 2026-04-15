@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">✓ Order Confirmed!</h1>
+            <p style="color: #d1fae5; margin: 10px 0 0 0; font-size: 16px;">Thank you for your order</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Dear <strong>
+                    <%= customerName %>
+                </strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Thank you for your order! We've received your order and it's being processed. You'll receive updates as
+                your order progresses.
+            </p>
+
+            <!-- Order Summary -->
+            <div
+                style="background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #065f46; margin: 0 0 15px 0; font-size: 18px;">Order Summary</h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 40%;"><strong>Order
+                                ID:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong>
+                                <%= orderId %>
+                            </strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Order Date:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= orderDate %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Status:</strong></td>
+                        <td style="padding: 8px 0; color: #10b981; font-size: 14px; font-weight: bold;">CONFIRMED</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Expected Delivery:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px; font-weight: bold;">
+                            <%= expectedDelivery %>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Order Items -->
+            <div
+                style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">📦 Order Items</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e5e7eb;">
+                            <th style="padding: 8px; text-align: left; color: #6b7280; font-size: 13px;">Item</th>
+                            <th style="padding: 8px; text-align: center; color: #6b7280; font-size: 13px;">Qty</th>
+                            <th style="padding: 8px; text-align: right; color: #6b7280; font-size: 13px;">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (items && items.length> 0) { %>
+                            <% items.forEach(function(item) { %>
+                                <tr style="border-bottom: 1px solid #f3f4f6;">
+                                    <td style="padding: 12px 8px; color: #1f2937; font-size: 14px;">
+                                        <%= item.name %>
+                                    </td>
+                                    <td style="padding: 12px 8px; text-align: center; color: #1f2937; font-size: 14px;">
+                                        <%= item.quantity %>
+                                    </td>
+                                    <td style="padding: 12px 8px; text-align: right; color: #1f2937; font-size: 14px;">₹
+                                        <%= item.price.toLocaleString() %>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                                    <% } %>
+                                        <tr style="border-top: 2px solid #e5e7eb;">
+                                            <td colspan="2" style="padding: 12px 8px; color: #1f2937; font-size: 15px;">
+                                                <strong>Total Amount</strong></td>
+                                            <td
+                                                style="padding: 12px 8px; text-align: right; color: #10b981; font-size: 18px; font-weight: bold;">
+                                                ₹<%= totalAmount.toLocaleString() %>
+                                            </td>
+                                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Delivery Address -->
+            <div
+                style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h3 style="color: #1e40af; margin: 0 0 10px 0; font-size: 16px;">📍 Delivery Address</h3>
+                <p style="color: #1e40af; margin: 0; font-size: 14px; line-height: 1.6;">
+                    <%= deliveryAddress %>
+                </p>
+            </div>
+
+            <!-- Track Order Button -->
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="<%= appUrl %>/orders/<%= orderId %>"
+                    style="display: inline-block; padding: 15px 40px; background-color: #10b981; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                    Track Your Order
+                </a>
+            </div>
+
+            <!-- Next Steps -->
+            <div
+                style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">📌 What Happens Next?</h3>
+                <ul style="margin: 0; padding-left: 20px; color: #4b5563; font-size: 14px; line-height: 1.8;">
+                    <li>Your order is being prepared for shipment</li>
+                    <li>You'll receive an email when your order ships</li>
+                    <li>Track your order anytime using the link above</li>
+                    <li>Expected delivery: <%= expectedDelivery %>
+                    </li>
+                </ul>
+            </div>
+
+            <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0;">
+                If you have any questions, feel free to contact our support team.<br><br>
+                Thank you for choosing us!<br>
+                <strong>
+                    <%= appName %> Team
+                </strong>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                This is an automated order confirmation from <%= appName %><br>
+                    For support, contact: <%= supportEmail %>
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %>
+                    <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

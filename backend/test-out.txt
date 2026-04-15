@@ -1,0 +1,14 @@
+🔹 **System Insight**
+
+I've analyzed your real-time system data for this request.
+
+🔹 **Active Orders Count:** 3
+🔹 **Risk Summary:** 1 high-priority risks detected.
+
+🔹 **Detailed Risks List:**
+
+| Order ID | Product Name | Current Stock | Traffic/Weather | Driver | Risk Type | Severity |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| ORD-2026-0001 | San Jose | 🟢 OK | Major Accident on Route 42 - Highway Closed / Clear | UNASSIGNED | Low | High |
+| ORD-2026-0002 | Berkeley | 🟢 OK | Smooth / Clouds | UNASSIGNED | Low | Medium |
+| ORD-2026-0100 | Chennai | 🟢 OK | Smooth / Clouds | UNASSIGNED | Low | Medium |

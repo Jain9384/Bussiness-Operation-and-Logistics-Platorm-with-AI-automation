@@ -1,0 +1,11 @@
+{
+  "stack": "error: relation \"ai_operation_logs\" already exists\n    at E:\\logistics-platform\\node_modules\\pg\\lib\\client.js:545:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async runSchema (E:\\logistics-platform\\backend\\scripts\\setup-db-from-schema.js:23:9)",
+  "message": "relation \"ai_operation_logs\" already exists",
+  "length": 111,
+  "name": "error",
+  "severity": "ERROR",
+  "code": "42P07",
+  "file": "heap.c",
+  "line": "1179",
+  "routine": "heap_create_with_catalog"
+}

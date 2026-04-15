@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                <table role="presentation"
+                    style="width: 600px; border-collapse: collapse; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                    <!-- Header with gradient -->
+                    <tr>
+                        <td style="padding: 0;">
+                            <div
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; text-align: center;">
+                                <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 600;">
+                                    ✓ Order Confirmed
+                                </h1>
+                                <p style="margin: 10px 0 0 0; color: #f0f0f0; font-size: 16px;">
+                                    We're preparing your order
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 40px 30px;">
+                            <p style="margin: 0 0 20px 0; font-size: 16px; line-height: 1.6; color: #333333;">
+                                Dear <strong>
+                                    <%= order.customer.name %>
+                                </strong>,
+                            </p>
+
+                            <p style="margin: 0 0 25px 0; font-size: 16px; line-height: 1.6; color: #333333;">
+                                Great news! Your order has been <strong>confirmed</strong> and our team is now preparing
+                                it for shipment.
+                            </p>
+
+                            <!-- Order Info Box -->
+                            <table role="presentation"
+                                style="width: 100%; border-collapse: collapse; background-color: #f8f9fa; border-radius: 8px; margin-bottom: 25px;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                            <tr>
+                                                <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                    <strong>Order ID:</strong>
+                                                </td>
+                                                <td
+                                                    style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                    <%= order.id %>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                    <strong>Confirmed On:</strong>
+                                                </td>
+                                                <td
+                                                    style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                    <%= new Date(order.confirmedDate).toLocaleDateString('en-IN', {
+                                                        year: 'numeric' , month: 'long' , day: 'numeric' }) %>
+                                                </td>
+                                            </tr>
+                                            <% if (order.expectedDelivery) { %>
+                                                <tr>
+                                                    <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                        <strong>Expected Delivery:</strong>
+                                                    </td>
+                                                    <td
+                                                        style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                        <%= new Date(order.expectedDelivery).toLocaleDateString('en-IN',
+                                                            { year: 'numeric' , month: 'long' , day: 'numeric' }) %>
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Order Items -->
+                            <h3 style="margin: 0 0 15px 0; font-size: 18px; color: #333;">Order Items:</h3>
+                            <table role="presentation"
+                                style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                                <thead>
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th
+                                            style="padding: 12px; text-align: left; font-size: 14px; color: #666; border-bottom: 2px solid #e0e0e0;">
+                                            Item</th>
+                                        <th
+                                            style="padding: 12px; text-align: center; font-size: 14px; color: #666; border-bottom: 2px solid #e0e0e0;">
+                                            Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (order.items && order.items.length> 0) { %>
+                                        <% order.items.forEach(function(item) { %>
+                                            <tr>
+                                                <td
+                                                    style="padding: 12px; font-size: 14px; color: #333; border-bottom: 1px solid #f0f0f0;">
+                                                    <%= item.name %>
+                                                </td>
+                                                <td
+                                                    style="padding: 12px; text-align: center; font-size: 14px; color: #333; border-bottom: 1px solid #f0f0f0;">
+                                                    <%= item.quantity %>
+                                                </td>
+                                            </tr>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <tr>
+                                                        <td colspan="2"
+                                                            style="padding: 12px; font-size: 14px; color: #666; text-align: center;">
+                                                            Order items will be updated shortly
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+
+                            <!-- Next Steps -->
+                            <div
+                                style="background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+                                <h4 style="margin: 0 0 10px 0; font-size: 16px; color: #2e7d32;">What's Next?</h4>
+                                <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1b5e20;">
+                                    Our warehouse team is now picking and packing your items. You'll receive another
+                                    email once your order is packed and ready for shipment.
+                                </p>
+                            </div>
+
+                            <!-- Delivery Address -->
+                            <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #333;">Delivery Address:</h3>
+                            <p
+                                style="margin: 0 0 25px 0; font-size: 14px; line-height: 1.6; color: #666; background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+                                <%= order.deliveryAddress %>
+                            </p>
+
+                            <!-- CTA Button -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <a href="<%= appUrl %>/orders/<%= order.id %>"
+                                    style="display: inline-block; padding: 14px 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: 600;">
+                                    View Order Details
+                                </a>
+                            </div>
+
+                            <p style="margin: 25px 0 0 0; font-size: 14px; line-height: 1.6; color: #666;">
+                                If you have any questions about your order, please don't hesitate to contact our support
+                                team.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px; background-color: #f8f9fa; border-top: 1px solid #e0e0e0;">
+                            <p style="margin: 0 0 10px 0; font-size: 14px; color: #666; text-align: center;">
+                                Thank you for choosing <%= appName %>!
+                            </p>
+                            <p style="margin: 0; font-size: 12px; color: #999; text-align: center;">
+                                Need help? Contact us at <a href="mailto:<%= supportEmail %>"
+                                    style="color: #667eea; text-decoration: none;">
+                                    <%= supportEmail %>
+                                </a>
+                            </p>
+                            <p style="margin: 10px 0 0 0; font-size: 11px; color: #999; text-align: center;">
+                                © <%= year %>
+                                    <%= appName %>. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

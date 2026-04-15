@@ -1,0 +1,265 @@
+/* Audit Logs Page */
+.audit-logs-page {
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 4px 0;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.governance-banner {
+    background: #eff6ff;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    color: #1e40af;
+    font-size: 13px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin: 0 0 8px 0;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Filters */
+.filters-bar {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1f2937;
+    /* Dark text for visibility */
+    background-color: #ffffff;
+    /* White background */
+}
+
+.filter-group select option {
+    color: #1f2937;
+    background-color: #ffffff;
+}
+
+.btn-search,
+.btn-export {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-search {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn-search:hover {
+    background: #2563eb;
+}
+
+.btn-export {
+    background: #10b981;
+    color: white;
+}
+
+.btn-export:hover {
+    background: #059669;
+}
+
+/* Logs Table */
+.logs-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.audit-table thead {
+    background: #f9fafb;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.audit-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.audit-table tbody tr {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.2s;
+}
+
+.audit-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.audit-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+.timestamp-cell {
+    color: #6b7280;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.entity-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.entity-icon {
+    font-size: 20px;
+}
+
+.entity-type {
+    font-weight: 600;
+    color: #1f2937;
+    text-transform: capitalize;
+}
+
+.entity-id {
+    font-size: 12px;
+    color: #9ca3af;
+    font-family: monospace;
+}
+
+.action-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+}
+
+.user-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.user-role {
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+}
+
+.changed-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.field-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #eff6ff;
+    color: #1e40af;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.no-changes {
+    color: #9ca3af;
+}
+
+.reason-cell {
+    color: #4b5563;
+    font-size: 13px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.loading,
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: #9ca3af;
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Delivered</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 30px; text-align: center;">
+            <div style="font-size: 60px; margin-bottom: 10px;">🎉</div>
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">Order Delivered!</h1>
+            <p style="color: #d1fae5; margin: 10px 0 0 0; font-size: 16px;">Your package has arrived</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Dear <strong>
+                    <%= customerName %>
+                </strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Excellent news! Your order has been successfully delivered. We hope you enjoy your purchase!
+            </p>
+
+            <!-- Delivery Info -->
+            <div
+                style="background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #065f46; margin: 0 0 15px 0; font-size: 18px;">Delivery Information</h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 40%;"><strong>Order
+                                ID:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong>
+                                <%= orderId %>
+                            </strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Delivered On:</strong></td>
+                        <td style="padding: 8px 0; color: #10b981; font-size: 14px; font-weight: bold;">
+                            <%= deliveredDate %>
+                        </td>
+                    </tr>
+                    <% if (deliveredTo) { %>
+                        <tr>
+                            <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Received By:</strong>
+                            </td>
+                            <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                                <%= deliveredTo %>
+                            </td>
+                        </tr>
+                        <% } %>
+                            <tr>
+                                <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Total
+                                        Amount:</strong></td>
+                                <td style="padding: 8px 0; color: #1f2937; font-size: 14px; font-weight: bold;">₹<%=
+                                        totalAmount.toLocaleString() %>
+                                </td>
+                            </tr>
+                </table>
+            </div>
+
+            <!-- Success Message -->
+            <div
+                style="background-color: #ecfdf5; border: 2px solid #10b981; padding: 30px 20px; margin-bottom: 30px; border-radius: 8px; text-align: center;">
+                <div
+                    style="width: 60px; height: 60px; background-color: #10b981; border-radius: 50%; margin: 0 auto 15px auto; display: inline-flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-size: 30px; font-weight: bold;">✓</span>
+                </div>
+                <h3 style="color: #065f46; margin: 0 0 10px 0; font-size: 18px;">Successfully Delivered</h3>
+                <p style="color: #059669; margin: 0; font-size: 14px;">
+                    Thank you for choosing <%= appName %>!
+                </p>
+            </div>
+
+            <!-- Order Items -->
+            <div
+                style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">📦 Your Order</h3>
+                <% if (items && items.length> 0) { %>
+                    <ul style="margin: 0; padding-left: 20px; color: #4b5563; font-size: 14px; line-height: 1.8;">
+                        <% items.forEach(function(item) { %>
+                            <li>
+                                <%= item.name %> (Qty: <%= item.quantity %>)
+                            </li>
+                            <% }); %>
+                    </ul>
+                    <% } %>
+            </div>
+
+            <!-- Feedback Request -->
+            <div
+                style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h3 style="color: #1e40af; margin: 0 0 10px 0; font-size: 16px;">💬 We'd Love Your Feedback!</h3>
+                <p style="color: #1e40af; margin: 0 0 15px 0; font-size: 14px; line-height: 1.6;">
+                    How was your experience? Your feedback helps us improve our service.
+                </p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="<%= appUrl %>/orders/<%= orderId %>/review"
+                        style="display: inline-block; padding: 12px 30px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 14px;">
+                        Leave a Review
+                    </a>
+                </div>
+            </div>
+
+            <!-- View Order Button -->
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="<%= appUrl %>/orders/<%= orderId %>"
+                    style="display: inline-block; padding: 15px 40px; background-color: #10b981; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                    View Order Details
+                </a>
+            </div>
+
+            <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0;">
+                If you have any issues with your order, please contact our support team within 7 days of
+                delivery.<br><br>
+                Thank you for shopping with us!<br>
+                <strong>
+                    <%= appName %> Team
+                </strong>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                This is an automated delivery confirmation from <%= appName %><br>
+                    For support, contact: <%= supportEmail %>
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %>
+                    <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

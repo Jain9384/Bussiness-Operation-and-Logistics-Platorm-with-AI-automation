@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Failure Alert</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div
+            style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 40px 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">❌ System Alert</h1>
+            <p style="color: #fecaca; margin: 10px 0 0 0; font-size: 16px;">Automation Failure Detected</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hello <strong>System Administrator</strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                An <strong style="color: #dc2626;">automation failure</strong> has occurred in the system. Immediate
+                investigation is required to restore normal operations.
+            </p>
+
+            <!--Failure Details -->
+            <div
+                style="background-color: #fee2e2; border-left: 4px solid #ef4444; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #991b1b; margin: 0 0 15px 0; font-size: 18px;">Failure Details</h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 35%;">
+                            <strong>Service:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong>
+                                <%= serviceName %>
+                            </strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Job Name:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= jobName %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Failure Time:</strong></td>
+                        <td style="padding: 8px 0; color: #dc2626; font-size: 14px; font-weight: bold;">
+                            <%= timestamp %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Retry Attempts:</strong>
+                        </td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                            <%= retryAttempts || 0 %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Severity:</strong></td>
+                        <td style="padding: 8px 0; font-size: 14px; font-weight: bold;">
+                            <% const severityColor=severity==='critical' ? '#dc2626' : '#f59e0b' ; %>
+                                <span style="color: <%= severityColor %>;">
+                                    <%= severity ? severity.toUpperCase() : 'HIGH' %>
+                                </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Error Message -->
+            <div
+                style="background-color: #1f2937; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 2px solid #ef4444;">
+                <h3 style="color: #fecaca; margin: 0 0 10px 0; font-size: 14px; font-family: 'Courier New', monospace;">
+                    ERROR MESSAGE:</h3>
+                <pre
+                    style="margin: 0; color: #fca5a5; font-size: 13px; font-family: 'Courier New', monospace; white-space: pre-wrap; word-wrap: break-word;"><%= errorMessage %></pre>
+            </div>
+
+            <!-- Stack Trace (if available) -->
+            <% if (stackTrace) { %>
+                <div
+                    style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb; max-height: 200px; overflow-y: auto;">
+                    <h3
+                        style="color: #1f2937; margin: 0 0 10px 0; font-size: 14px; font-family: 'Courier New', monospace;">
+                        STACK TRACE:</h3>
+                    <pre
+                        style="margin: 0; color: #6b7280; font-size: 11px; font-family: 'Courier New', monospace; white-space: pre-wrap; word-wrap: break-word;"><%= stackTrace %></pre>
+                </div>
+                <% } %>
+
+                    <!-- Impact Analysis -->
+                    <div
+                        style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                        <h3 style="color: #92400e; margin: 0 0 15px 0; font-size: 16px;">⚠️ Potential Impact</h3>
+                        <ul style="margin: 0; padding-left: 20px; color: #92400e; font-size: 14px; line-height: 1.8;">
+                            <% if (impactAreas && impactAreas.length> 0) { %>
+                                <% impactAreas.forEach(function(area) { %>
+                                    <li>
+                                        <%= area %>
+                                    </li>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <li>Automated processes may be affected</li>
+                                            <li>Data synchronization could be delayed</li>
+                                            <li>System stability may be compromised</li>
+                                            <% } %>
+                        </ul>
+                    </div>
+
+                    <!-- Recommended Actions -->
+                    <div
+                        style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                        <h3 style="color: #1e40af; margin: 0 0 15px 0; font-size: 16px;">🔧 Recommended Actions</h3>
+                        <ol style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
+                            <li>Check service logs for detailed error information</li>
+                            <li>Verify system resources (CPU, memory, disk space)</li>
+                            <li>Review recent configuration changes</li>
+                            <li>Check external dependencies (APIs, databases)</li>
+                            <li>Initiate manual retry if appropriate</li>
+                            <li>Escalate to development team if unresolved</li>
+                        </ol>
+                    </div>
+
+                    <!-- System Status -->
+                    <div
+                        style="background-color: #f9fafb; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                        <h3 style="color: #1f2937; margin: 0 0 15px 0; font-size: 16px;">📊 System Status</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 8px 0; color: #6b7280; font-size: 13px;">Service Status:</td>
+                                <td style="padding: 8px 0; color: #dc2626; font-size: 13px; font-weight: bold;">⚠️
+                                    DEGRADED</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 0; color: #6b7280; font-size: 13px;">Uptime:</td>
+                                <td style="padding: 8px 0; color: #1f2937; font-size: 13px; font-weight: bold;">
+                                    <%= uptime || 'N/A' %>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 0; color: #6b7280; font-size: 13px;">Last Success:</td>
+                                <td style="padding: 8px 0; color: #1f2937; font-size: 13px; font-weight: bold;">
+                                    <%= lastSuccess || 'Unknown' %>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="<%= appUrl %>/admin/system-health"
+                            style="display: inline-block; padding: 15px 30px; background-color: #dc2626; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 0 10px 10px 10px;">
+                            View System Health
+                        </a>
+                        <a href="<%= appUrl %>/admin/logs/<%= jobName %>"
+                            style="display: inline-block; padding: 15px 30px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 0 10px 10px 10px;">
+                            View Logs
+                        </a>
+                    </div>
+
+                    <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0;">
+                        Please investigate this issue promptly to restore system stability and prevent cascading
+                        failures.<br><br>
+                        Automated System Monitoring<br>
+                        <strong>
+                            <%= appName %>
+                        </strong>
+                    </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                Critical system alert from <%= appName %><br>
+                    This notification cannot be disabled
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %>
+                    <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

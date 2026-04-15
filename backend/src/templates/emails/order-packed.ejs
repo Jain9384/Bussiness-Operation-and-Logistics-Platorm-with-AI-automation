@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Packed</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                <table role="presentation"
+                    style="width: 600px; border-collapse: collapse; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                    <!-- Header with gradient -->
+                    <tr>
+                        <td style="padding: 0;">
+                            <div
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 40px 30px; text-align: center;">
+                                <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 600;">
+                                    📦 Order Packed!
+                                </h1>
+                                <p style="margin: 10px 0 0 0; color: #f0f0f0; font-size: 16px;">
+                                    Ready for shipment
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 40px 30px;">
+                            <p style="margin: 0 0 20px 0; font-size: 16px; line-height: 1.6; color: #333333;">
+                                Dear <strong>
+                                    <%= order.customer.name %>
+                                </strong>,
+                            </p>
+
+                            <p style="margin: 0 0 25px 0; font-size: 16px; line-height: 1.6; color: #333333;">
+                                Excellent news! Your order has been carefully <strong>packed</strong> and is ready for
+                                shipment. It will be handed over to our delivery partner shortly.
+                            </p>
+
+                            <!-- Order Info Box -->
+                            <table role="presentation"
+                                style="width: 100%; border-collapse: collapse; background-color: #fff5f7; border-radius: 8px; margin-bottom: 25px; border: 2px solid #ffd6dd;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                            <tr>
+                                                <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                    <strong>Order ID:</strong>
+                                                </td>
+                                                <td
+                                                    style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                    <%= order.id %>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                    <strong>Packed On:</strong>
+                                                </td>
+                                                <td
+                                                    style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                    <%= new Date(order.packedDate).toLocaleDateString('en-IN', {
+                                                        year: 'numeric' , month: 'long' , day: 'numeric' ,
+                                                        hour: '2-digit' , minute: '2-digit' }) %>
+                                                </td>
+                                            </tr>
+                                            <% if (order.expectedDelivery) { %>
+                                                <tr>
+                                                    <td style="padding: 8px 0; font-size: 14px; color: #666;">
+                                                        <strong>Expected Delivery:</strong>
+                                                    </td>
+                                                    <td
+                                                        style="padding: 8px 0; font-size: 14px; color: #333; text-align: right;">
+                                                        <%= new Date(order.expectedDelivery).toLocaleDateString('en-IN',
+                                                            { year: 'numeric' , month: 'long' , day: 'numeric' }) %>
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Package Contents -->
+                            <h3 style="margin: 0 0 15px 0; font-size: 18px; color: #333;">Package Contents:</h3>
+                            <table role="presentation"
+                                style="width: 100%; border-collapse: collapse; margin-bottom: 25px; border: 1px solid #e0e0e0; border-radius: 8px;">
+                                <thead>
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th
+                                            style="padding: 12px; text-align: left; font-size: 14px; color: #666; border-bottom: 2px solid #e0e0e0;">
+                                            Item</th>
+                                        <th
+                                            style="padding: 12px; text-align: center; font-size: 14px; color: #666; border-bottom: 2px solid #e0e0e0;">
+                                            Qty</th>
+                                        <th
+                                            style="padding: 12px; text-align: center; font-size: 14px; color: #666; border-bottom: 2px solid #e0e0e0;">
+                                            Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (order.items && order.items.length> 0) { %>
+                                        <% order.items.forEach(function(item) { %>
+                                            <tr>
+                                                <td
+                                                    style="padding: 12px; font-size: 14px; color: #333; border-bottom: 1px solid #f0f0f0;">
+                                                    <%= item.name %>
+                                                </td>
+                                                <td
+                                                    style="padding: 12px; text-align: center; font-size: 14px; color: #333; border-bottom: 1px solid #f0f0f0;">
+                                                    <%= item.quantity %>
+                                                </td>
+                                                <td
+                                                    style="padding: 12px; text-align: center; font-size: 14px; border-bottom: 1px solid #f0f0f0;">
+                                                    <span
+                                                        style="background-color: #4caf50; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">
+                                                        ✓ Packed
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <tr>
+                                                        <td colspan="3"
+                                                            style="padding: 12px; font-size: 14px; color: #666; text-align: center;">
+                                                            All items packed and ready
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+
+                            <!-- Package Quality Check -->
+                            <div
+                                style="background-color: #fff9e6; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+                                <h4 style="margin: 0 0 10px 0; font-size: 16px; color: #f57c00;">📋 Quality Checked</h4>
+                                <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #e65100;">
+                                    Each item has been carefully inspected and securely packed to ensure it reaches you
+                                    in perfect condition!
+                                </p>
+                            </div>
+
+                            <!-- Next Steps -->
+                            <div
+                                style="background-color: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+                                <h4 style="margin: 0 0 10px 0; font-size: 16px; color: #1976d2;">🚚 What Happens Next?
+                                </h4>
+                                <ul
+                                    style="margin: 10px 0 0 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #0d47a1;">
+                                    <li>Your package will be picked up by our delivery partner</li>
+                                    <li>You'll receive tracking information once it's shipped</li>
+                                    <li>Estimated delivery: <%= order.expectedDelivery ? new
+                                            Date(order.expectedDelivery).toLocaleDateString('en-IN', { month: 'short' ,
+                                            day: 'numeric' }) : 'within 3-5 business days' %>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Delivery Address -->
+                            <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #333;">📍 Shipping To:</h3>
+                            <p
+                                style="margin: 0 0 25px 0; font-size: 14px; line-height: 1.6; color: #666; background-color: #f8f9fa; padding: 15px; border-radius: 4px; border-left: 3px solid #f5576c;">
+                                <%= order.deliveryAddress %>
+                            </p>
+
+                            <!-- CTA Button -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <a href="<%= appUrl %>/orders/<%= order.id %>"
+                                    style="display: inline-block; padding: 14px 35px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: 600;">
+                                    Track Your Order
+                                </a>
+                            </div>
+
+                            <p
+                                style="margin: 25px 0 0 0; font-size: 14px; line-height: 1.6; color: #666; text-align: center;">
+                                Your order is one step closer to reaching you! 🎉
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px; background-color: #f8f9fa; border-top: 1px solid #e0e0e0;">
+                            <p style="margin: 0 0 10px 0; font-size: 14px; color: #666; text-align: center;">
+                                Thank you for shopping with <%= appName %>!
+                            </p>
+                            <p style="margin: 0; font-size: 12px; color: #999; text-align: center;">
+                                Questions? Reach us at <a href="mailto:<%= supportEmail %>"
+                                    style="color: #f5576c; text-decoration: none;">
+                                    <%= supportEmail %>
+                                </a>
+                            </p>
+                            <p style="margin: 10px 0 0 0; font-size: 11px; color: #999; text-align: center;">
+                                © <%= year %>
+                                    <%= appName %>. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

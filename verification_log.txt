@@ -1,0 +1,78 @@
+﻿
+
+--- TESTING QUERY: "Show inventory summary" ---
+RESPONSE TEXT:
+ ≡ƒö╣ Summary
+
+- Total Products: 60
+- Low Stock Warning: 3
+- Total Units: 63,144
+- Inventory Value: Γé╣2,32,20,463
+
+≡ƒö╣ Risk Alerts
+- jjjj ΓåÆ 10 (Threshold: 10)
+- OPC Cement ΓåÆ 10 (Threshold: 85)
+- X ΓåÆ 1 (Threshold: 10)
+
+≡ƒö╣ Recommendations
+ΓåÆ Reorder required for low-stock items.
+
+≡ƒ¢í∩╕Å Source: PostgreSQL | Mode: Enterprise Mock
+
+
+--- TESTING QUERY: "Inventory distribution" ---
+RESPONSE TEXT:
+ ≡ƒö╣ Summary
+
+- Total Products: 60
+- Low Stock Warning: 3
+- Total Units: 63,144
+- Inventory Value: Γé╣2,32,20,463
+
+≡ƒö╣ Risk Alerts
+- jjjj ΓåÆ 10 (Threshold: 10)
+- OPC Cement ΓåÆ 10 (Threshold: 85)
+- X ΓåÆ 1 (Threshold: 10)
+
+≡ƒö╣ Recommendations
+ΓåÆ Reorder required for low-stock items.
+
+≡ƒ¢í∩╕Å Source: PostgreSQL | Mode: Enterprise Mock
+
+
+--- TESTING QUERY: "Show stock movement last 6 months" ---
+RESPONSE TEXT:
+ ≡ƒö╣ Summary
+
+- Total Products: 60
+- Low Stock Warning: 3
+- Total Units: 63,144
+- Inventory Value: Γé╣2,32,20,463
+
+≡ƒö╣ Risk Alerts
+- jjjj ΓåÆ 10 (Threshold: 10)
+- OPC Cement ΓåÆ 10 (Threshold: 85)
+- X ΓåÆ 1 (Threshold: 10)
+
+≡ƒö╣ Recommendations
+ΓåÆ Reorder required for low-stock items.
+
+≡ƒ¢í∩╕Å Source: PostgreSQL | Mode: Enterprise Mock
+
+
+--- TESTING QUERY: "Show details of AGG_001" ---
+RESPONSE TEXT:
+ ≡ƒö╣ Asset Details
+
+≡ƒôª Asset Nomenclature: undefined
+≡ƒÅ╖∩╕Å SKU / Code: N/A
+≡ƒôì Deployment Depot: Central Warehouse
+≡ƒöï Initial Payload: Data Sync Pending
+≡ƒôê Current Stock: 0 Units
+ΓÜá∩╕Å Critical Threshold: 0 Units
+≡ƒö░ Integrity Status: Out of Stock
+
+≡ƒö╣ Recommendations
+ΓåÆ Reorder required immediately.
+
+≡ƒ¢í∩╕Å Source: PostgreSQL (inventory_assets) | Mode: High-Fidelity Mock

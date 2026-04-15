@@ -1,0 +1,22 @@
+{
+  "name": "logistics-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Business Operations & Logistics Platform",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "cd frontend && npm install",
+    "install-all": "npm run install-backend && npm run install-frontend"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.8",
+    "bcryptjs": "^3.0.3",
+    "firebase": "^12.7.0"
+  },
+  "devDependencies": {
+    "sequelize-cli": "^6.6.5"
+  }
+}

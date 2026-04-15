@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLA Breach Alert</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Arial', sans-serif; background-color: #f3f4f6;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); padding: 40px 30px; text-align: center;">
+            <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">🚨 CRITICAL ALERT</h1>
+            <p style="color: #fee2e2; margin: 10px 0 0 0; font-size: 16px;">SLA Breach Detected</p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 40px 30px; background-color: #ffffff;">
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hello <strong>Admin</strong>,
+            </p>
+
+            <p style="color: #1f2937; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                An <strong style="color: #dc2626;">SLA breach</strong> has been detected in the system and requires immediate attention.
+            </p>
+
+            <!-- Alert Box -->
+            <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="color: #991b1b; margin: 0 0 15px 0; font-size: 18px;">Order Details</h2>
+                
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 40%;"><strong>Order ID:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><strong><%= orderId %></strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Customer:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><%= customerName %></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Delay Duration:</strong></td>
+                        <td style="padding: 8px 0; color: #dc2626; font-size: 14px; font-weight: bold;"><%= delayTime %></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Current Status:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><%= orderStatus %></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #6b7280; font-size: 14px;"><strong>Expected Delivery:</strong></td>
+                        <td style="padding: 8px 0; color: #1f2937; font-size: 14px;"><%= expectedDelivery %></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- AI Analysis -->
+            <% if (aiReason) { %>
+            <div style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h3 style="color: #1e40af; margin: 0 0 10px 0; font-size: 16px;">🤖 AI Analysis</h3>
+                <p style="color: #1e40af; margin: 0; font-size: 14px; line-height: 1.6;"><%= aiReason %></p>
+            </div>
+            <% } %>
+
+            <!-- Action Required -->
+            <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <p style="margin: 0; color: #92400e; font-size: 14px; line-height: 1.6;">
+                    <strong>⚡ IMMEDIATE ACTION REQUIRED:</strong> This order has breached SLA commitments. Please prioritize resolution to minimize customer impact and maintain service quality.
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="<%= appUrl %>/orders/<%= orderId %>" 
+                   style="display: inline-block; padding: 15px 40px; background-color: #ef4444; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                    View Order Details
+                </a>
+            </div>
+
+            <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin: 20px 0 0 0;">
+                Best regards,<br>
+                <strong><%= appName %> System</strong>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding: 20px 30px; text-align: center; background-color: #f3f4f6; border-top: 1px solid #e5e7eb;">
+            <p style="margin: 0; color: #6b7280; font-size: 12px;">
+                This is an automated alert from <%= appName %><br>
+                Critical notifications cannot be unsubscribed
+            </p>
+            <p style="margin: 10px 0 0 0; color: #9ca3af; font-size: 11px;">
+                © <%= year %> <%= appName %>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+2026-02-22T10:35:30.708Z - current transaction is aborted, commands ignored until end of transaction block
+Error
+    at Query.run (D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\dialects\postgres\query.js:50:25)
+    at D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\sequelize.js:315:28
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async PostgresQueryInterface.select (D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\dialects\abstract\query-interface.js:407:12)
+    at async Inventory.findAll (D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\model.js:1140:21)
+    at async Inventory.findOne (D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\model.js:1240:12)
+    at async Inventory.findByPk (D:\final_yr_prj_documentation\logistics-platform\node_modules\sequelize\lib\model.js:1221:12)
+    at async InventoryService.deductInventoryForOrder (D:\final_yr_prj_documentation\logistics-platform\backend\src\services\inventoryService.js:81:35)
+    at async createOrder (D:\final_yr_prj_documentation\logistics-platform\backend\src\controllers\orderLifecycleController.js:129:13)
